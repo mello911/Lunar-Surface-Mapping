@@ -1,0 +1,53 @@
+# Python environments and bytecode
+.venv/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test, notebook, type-checker, linter caches, and temporary files
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.tmp
+tmp/
+
+# CMake and compiled artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+Testing/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.pyd
+*.exe
+*.exp
+*.ilk
+*.pdb
+*.nativecodeanalysis.xml
+
+# Downloaded source datasets and derived products
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+data/processed/**
+!data/processed/**/
+!data/processed/**/.gitkeep
+
+# Generated research outputs
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep

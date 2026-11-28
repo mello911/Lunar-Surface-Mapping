@@ -1,0 +1,38 @@
+{
+  "source": "NASA Goddard Space Flight Center, PGDA product 78",
+  "product_title": "High-Resolution LOLA Topography for Lunar South Pole Sites",
+  "source_url": "https://pgda.gsfc.nasa.gov/products/78",
+  "documentation_url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/README",
+  "download_url": "https://pgda.gsfc.nasa.gov/data/LOLA_5mpp/Site04/Site04_final_adj_5mpp_surf.tif",
+  "filename": "Site04_final_adj_5mpp_surf.tif",
+  "downloaded_at_utc": "2026-11-28T02:26:46Z",
+  "size_bytes": 40980806,
+  "sha256": "38ff70dbdf2f066c2cfa94a646c3a59d653ce7f6b4528b15fc1b43ee397ce758",
+  "verification": "NASA's HTTP HEAD Content-Length matched the saved file size. SHA-256 was computed locally and independently rechecked. The product page and accompanying README provide no reference checksum.",
+  "http_last_modified_utc": "2020-06-05T18:40:02Z",
+  "official_metadata": {
+    "mission": "Lunar Reconnaissance Orbiter (LRO)",
+    "instrument": "Lunar Orbiter Laser Altimeter (LOLA)",
+    "site": "Site04",
+    "study_area": "Shackleton rim, lunar south pole",
+    "product": "LOLA digital elevation model (LDEM)",
+    "quantity": "Surface height in metres from adjusted laser altimetry tracks, with empty pixels filled by interpolation",
+    "format": "GeoTIFF",
+    "grid_spacing_metres": 5,
+    "projection": "South polar stereographic",
+    "horizontal_units": "metres",
+    "reference_frame": "MOON_ME",
+    "ephemeris": "DE421",
+    "pixel_registration": "GMT pixel registration, with X and Y coordinates at pixel centres"
+  },
+  "geotiff_header": {
+    "width_pixels": 3200,
+    "height_pixels": 3200,
+    "bands": 1,
+    "sample_type": "32-bit IEEE floating point",
+    "nodata_tag": "nan",
+    "projection_sphere_radius_metres": 1737400
+  },
+  "citation": "Barker, M. K., et al. (2021). Improved LOLA Elevation Maps for South Pole Landing Sites: Error Estimates and Their Impact on Illumination Conditions. Planetary and Space Science, 203, 105119.",
+  "citation_url": "https://doi.org/10.1016/j.pss.2020.105119"
+}
