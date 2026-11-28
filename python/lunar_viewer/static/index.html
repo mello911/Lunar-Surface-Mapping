@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunar Surface Mapping — Engine 01 Workstation</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="workstation-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Lunar Surface Mapping</h1>
+          <p class="header-subtitle">Engine 01 Scientific Workstation · Step 01 Application Foundation</p>
+        </div>
+      </div>
+
+      <div class="header-telemetry">
+        <span class="badge badge-neutral">Release v0.1.0</span>
+        <span class="badge badge-neutral" id="host-badge">127.0.0.1 Only</span>
+        <div class="engine-pill is-loading" id="engine-status-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="engine-status-text">Checking C++23 engine...</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="error-banner" class="error-banner hidden" role="alert">
+      <strong id="error-banner-title">System Diagnostic Alert</strong>
+      <p id="error-banner-detail"></p>
+    </section>
+
+    <main class="workspace-grid">
+      <aside class="left-rail" aria-label="Dataset and Layer Sidebars">
+        <section class="panel" id="dataset-sidebar">
+          <div class="panel-header">
+            <h2>Dataset Information</h2>
+            <span class="tag tag-muted" id="dataset-state-tag">Loading</span>
+          </div>
+          <div class="panel-body">
+            <dl class="kv-list" id="dataset-kv-list"></dl>
+          </div>
+        </section>
+
+        <section class="panel" id="layer-sidebar">
+          <div class="panel-header">
+            <h2>Terrain Layers</h2>
+            <span class="tag tag-muted">Step 01 Static</span>
+          </div>
+          <div class="panel-body">
+            <p class="sidebar-note">
+              Only the initial pre-generated static preview is active in Step 01. Live computation and interactive switching begin in later steps.
+            </p>
+            <ul class="layer-list" id="layer-list"></ul>
+          </div>
+        </section>
+      </aside>
+
+      <section class="panel viewport-panel" id="viewport-panel" aria-label="Central Lunar Map Viewport">
+        <div class="panel-header viewport-header">
+          <div>
+            <h2>Lunar Map Viewport — Shackleton Crater Rim (Site04)</h2>
+            <p class="viewport-provenance" id="preview-provenance">
+              Loading previously generated elevation preview...
+            </p>
+          </div>
+          <span class="tag tag-static" id="preview-badge">Previously Generated Static Output</span>
+        </div>
+        <div class="viewport-stage">
+          <figure class="preview-frame" id="preview-figure">
+            <img
+              id="preview-image"
+              src="/api/preview/site04-elevation"
+              alt="Previously generated Site04 LOLA surface elevation preview map"
+              class="hidden"
+            >
+            <figcaption id="preview-caption" class="preview-caption"></figcaption>
+          </figure>
+          <div id="preview-error" class="preview-error hidden" role="status">
+            <h3>Static Preview Unavailable</h3>
+            <p id="preview-error-message"></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel metadata-panel" id="metadata-panel" aria-label="Scientific Metadata Panel">
+        <div class="panel-header">
+          <h2>Scientific Metadata &amp; Diagnostics</h2>
+          <span class="tag tag-muted" id="metadata-sync-tag">Syncing</span>
+        </div>
+        <div class="panel-body metadata-sections">
+          <section class="subpanel">
+            <h3>Native C++23 Engine Status</h3>
+            <dl class="kv-list" id="engine-kv-list"></dl>
+            <div class="chip-group" id="kernel-chips"></div>
+          </section>
+
+          <section class="subpanel">
+            <h3>Elevation Statistics (Live Engine 01)</h3>
+            <dl class="kv-list" id="stats-kv-list"></dl>
+          </section>
+
+          <section class="subpanel">
+            <h3>Geospatial Reference &amp; Provenance</h3>
+            <dl class="kv-list" id="spatial-kv-list"></dl>
+          </section>
+
+          <section class="subpanel">
+            <h3>Scientific Scope Notes</h3>
+            <ul class="notes-list" id="scientific-notes-list"></ul>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

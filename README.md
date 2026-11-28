@@ -697,3 +697,40 @@ defects (`DEF-01`–`DEF-06` across `visualization.py`, `__init__.py`, and
 on both Python 3.15.2 and Python 3.12.10 with release verdict **PASS**. See
 [engine01_qa_report.md](research/documentation/engine01_qa_report.md) and
 [release_notes_v0.1.0.md](research/documentation/release_notes_v0.1.0.md).
+
+## Interactive Engine Viewer (Step 01 — Application Foundation)
+
+Start the locally hosted browser workstation (bound exclusively to
+`127.0.0.1`, powered by Python's standard-library HTTP server, `lunar_surface_mapping`,
+and HTML5/CSS/Vanilla JS without external CDN or framework dependencies):
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path 'cmake-build-py315/python').Path
+& '.\.venv-lunar-315\Scripts\python.exe' '.\python\launch_viewer.py'
+```
+
+Or on the Python 3.12 compatibility build:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path 'python').Path
+& '.\.venv\Scripts\python.exe' '.\python\launch_viewer.py'
+```
+
+Then open in your local browser:
+
+```text
+http://127.0.0.1:8765/
+```
+
+Pass `--port <PORT>` to bind an alternate local port on `127.0.0.1`. Press
+`Ctrl+C` in PowerShell to stop the server.
+
+### Implemented Step 01 endpoints and scope
+
+- `GET /`, `GET /static/styles.css`, `GET /static/app.js` — dark-neutral workstation frontend.
+- `GET /api/health` — local server health check (`127.0.0.1`).
+- `GET /api/engine-status` — live C++23 native extension import and `3 × 3` verification probe (`503` with diagnostic recovery payload when unavailable).
+- `GET /api/dataset-info` — live `Site04` metadata loaded via `load_dem()`, NASA acquisition provenance, and live C++23 `elevation_statistics()` summary (`404`/`500` when missing or unreadable).
+- `GET /api/preview/site04-elevation` — serves the previously generated static preview PNG (`outputs/maps/site04_elevation_preview.png`, `404` when absent). Arbitrary filesystem paths and repository listings are blocked.
+
+In Step 01, the viewport shows only the previously generated static elevation preview; interactive map pan/zoom controls, live layer switching, live slope/aspect/roughness computation, 3D rendering, and Engine 02–04 capabilities are disabled until subsequent steps.
